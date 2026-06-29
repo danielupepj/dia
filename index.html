@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DFOS QG V4 — Daniel Ferreira</title>
+<style>
+:root{
+  --bg:#eef2f7;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#d9e2ec;
+  --navy:#0b203a;--navy2:#163b64;--gold:#c89b3c;--red:#c0392b;--orange:#b66b00;--green:#138a55;--blue:#1f65a6;--purple:#6b4ba3;
+  --redbg:#fff0ee;--orangebg:#fff7e8;--greenbg:#eaf8f0;--bluebg:#edf6ff;--goldbg:#fff7df;--graybg:#f4f6f8;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:14px;line-height:1.35}
+button,input,select,textarea{font-family:inherit}.top{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;border-bottom:4px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.topin{max-width:1880px;margin:0 auto;padding:10px 18px;display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center}.brand h1{margin:0;font-size:20px}.brand .sub{font-size:12px;color:#d7e3f0;margin-top:3px}.clock{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}.top-pills{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900}.pr{background:var(--redbg);color:var(--red)}.pg{background:var(--goldbg);color:#805400}.pv{background:var(--greenbg);color:var(--green)}.pb{background:var(--bluebg);color:var(--blue)}.pp{background:#f1eafd;color:var(--purple)}
+.progressbar{height:7px;background:rgba(255,255,255,.08)}.progressfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));width:0%;transition:.25s}.app{max-width:1880px;margin:0 auto;padding:14px 18px 80px;display:grid;grid-template-columns:270px 1fr;gap:14px}.side{position:sticky;top:82px;height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 4px 16px rgba(16,35,59,.06)}
+.navbtn{width:100%;border:0;background:transparent;text-align:left;border-radius:10px;padding:10px 11px;margin:2px 0;color:var(--navy);font-weight:900;cursor:pointer}.navbtn:hover{background:#f1f5f9}.navbtn.active{background:var(--navy);color:#fff}.sidebox{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;font-size:12px}.skpi{display:grid;grid-template-columns:1fr auto;gap:5px;border-bottom:1px solid #edf1f5;padding:4px 0}.skpi:last-child{border-bottom:0}.skpi strong{color:var(--navy)}
+.main{min-width:0}.tab{display:none}.tab.active{display:block}.hero{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}.kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:12px;box-shadow:0 4px 16px rgba(16,35,59,.05)}.kpi small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:.04em}.kpi strong{display:block;color:var(--navy);font-size:24px;margin:2px 0}.kpi span{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gridwide{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:0 4px 16px rgba(16,35,59,.05);overflow:hidden}.cardh{padding:12px 14px;border-bottom:1px solid var(--line);background:#fbfcfe;display:flex;align-items:center;justify-content:space-between;gap:10px}.cardh h2{font-size:16px;margin:0;color:var(--navy)}.cardh small{font-size:12px;color:var(--muted);font-weight:700}.cardb{padding:12px 14px}.alert{background:var(--redbg);border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;font-weight:800;margin-bottom:10px}.note{background:var(--goldbg);border-left:5px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:10px}.ok{background:var(--greenbg);border-left:5px solid var(--green);border-radius:10px;padding:10px 12px;margin-bottom:10px}.bluebox{background:var(--bluebg);border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px;margin-bottom:10px}.purplebox{background:#f4efff;border-left:5px solid var(--purple);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.task{display:grid;grid-template-columns:28px 1fr auto;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf1f5}.task:last-child{border-bottom:0}.chk{width:22px;height:22px;border:2px solid #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;font-weight:900;color:#fff;margin-top:1px}.task.done .chk{background:var(--green);border-color:var(--green)}.task.done .txt{text-decoration:line-through;color:var(--muted);opacity:.65}.txt{font-weight:800}.desc{font-size:12px;color:var(--muted);margin-top:3px}.meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.badge{font-size:10px;border-radius:999px;padding:3px 7px;font-weight:900}.b-p0{background:var(--redbg);color:var(--red)}.b-p1{background:var(--orangebg);color:var(--orange)}.b-p2{background:var(--bluebg);color:var(--blue)}.b-cash{background:var(--greenbg);color:var(--green)}.b-plant{background:var(--goldbg);color:#7a5600}.b-admin{background:#f1f5f9;color:#475569}.b-dead{background:#f0f1f3;color:#4b5563}.task-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 7px;font-size:11px;font-weight:900;cursor:pointer;color:var(--navy);text-decoration:none}.mini:hover{background:var(--navy);color:#fff}.mini.green{color:var(--green);border-color:#b9e5ce}.mini.red{color:var(--red);border-color:#f2c2bc}.mini.blue{color:var(--blue);border-color:#bcd8ef}.mini.gold{color:#86600c;border-color:#ead9a4}
+.form{display:grid;grid-template-columns:1.1fr .8fr .7fr .7fr .6fr .8fr auto;gap:8px;margin-bottom:10px}.form.comp{grid-template-columns:1fr 1fr .7fr .55fr .65fr .7fr .9fr auto}.inp,select,textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-family:inherit;font-size:13px;background:#fff;outline:none}.inp:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,60,.12)}.btn{border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:900;padding:8px 12px;cursor:pointer}.btn:hover{opacity:.9}.btn.gold{background:var(--gold);color:#1b2230}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}
+table{width:100%;border-collapse:collapse}th{background:var(--navy);color:#fff;text-align:left;padding:9px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}td{padding:8px 9px;border-bottom:1px solid #edf1f5;font-size:12px;vertical-align:top}tr:nth-child(even) td{background:#fbfcfe}.cell{width:100%;border:0;background:transparent;font-family:inherit;font-size:12px;outline:none}.cell:focus{background:var(--goldbg);border-radius:4px;padding:2px 4px}.status{font-size:10px;border-radius:999px;padding:3px 7px;font-weight:900;display:inline-block;cursor:pointer}.s0{background:var(--redbg);color:var(--red)}.s1{background:var(--orangebg);color:var(--orange)}.s2{background:var(--bluebg);color:var(--blue)}.s3{background:var(--greenbg);color:var(--green)}.s4{background:#f1f5f9;color:#475569}.nowrap{white-space:nowrap}.script{background:#f8fafc;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:12px;margin-bottom:10px}.script h3{font-size:13px;color:var(--navy);margin:0 0 7px}.script p{font-size:13px;margin:0;white-space:pre-line}.cmd{font-family:monospace;background:#0f172a;color:#e5e7eb;border-radius:10px;padding:12px;font-size:12px;overflow:auto}
+.step{display:grid;grid-template-columns:42px 1fr;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}.num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:900}.step h3{font-size:15px;color:var(--navy);margin:0 0 4px}.step ul{margin:6px 0 0 18px;padding:0}.step li{margin:3px 0}.decision{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fff}.decision b{color:var(--navy)}.ifok{border-left:5px solid var(--green)}.ifbad{border-left:5px solid var(--red)}.ifpartial{border-left:5px solid var(--orange)}.daytabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.daybtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-weight:900;color:var(--navy);cursor:pointer}.daybtn.active{background:var(--navy);color:white}.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.col{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:220px}.col h3{font-size:13px;margin:0 0 8px;color:var(--navy)}.ticket{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}.ticket b{display:block;color:var(--navy)}.ticket small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.qgfocus{font-size:16px;font-weight:900;color:var(--red)}
+@media (min-width:1500px){.hero{grid-template-columns:repeat(8,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}body{font-size:15px}.cardh h2{font-size:17px}.app{grid-template-columns:280px 1fr}.side{top:86px}}
+@media (max-width:1100px){.app{grid-template-columns:1fr}.side{position:relative;top:0;height:auto}.hero,.grid2,.grid3,.grid4,.gridwide,.board{grid-template-columns:1fr}.form,.form.comp{grid-template-columns:1fr}.topin{grid-template-columns:1fr}.top-pills{justify-content:flex-start}.task{grid-template-columns:28px 1fr}.task-actions{justify-content:flex-start}}
+@media print{.top,.side,.form,.task-actions,.btn,.mini,.daytabs{display:none}.app{display:block;max-width:100%;padding:0}.card{break-inside:avoid;box-shadow:none}.tab{display:block}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="topin">
+    <div class="brand"><h1>DFOS QG V4 — Direcionamento de Caixa e Plantio</h1><div class="sub">Daniel Ferreira Imóveis · tela 34&quot; Full HD · agenda + CRM + Kanban + financeiro · sem dados inventados</div></div>
+    <div class="top-pills"><span class="pill pr">7 dias: R$ 30k</span><span class="pill pg">31/07: R$ 350k</span><span class="pill pv">confirmado: R$ 29k</span><span class="pill pb">base: 500+ / 200 recentes</span></div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+  <div class="progressbar"><div class="progressfill" id="globalProgress"></div></div>
+</div>
+<div class="app">
+  <aside class="side">
+    <button class="navbtn active" onclick="showTab('qg',this)">🚨 QG Hoje</button>
+    <button class="navbtn" onclick="showTab('sete',this)">📆 Plano 7 dias</button>
+    <button class="navbtn" onclick="showTab('decisao',this)">🔀 Se deu / não deu</button>
+    <button class="navbtn" onclick="showTab('trinta',this)">🗓 15 e 30 dias</button>
+    <button class="navbtn" onclick="showTab('investir',this)">💵 O que fazer com caixa</button>
+    <button class="navbtn" onclick="showTab('horizonte',this)">🌱 60 / 90 / 180 / 360</button>
+    <button class="navbtn" onclick="showTab('compromissos',this)">💸 Compromissos $</button>
+    <button class="navbtn" onclick="showTab('kanban',this)">📌 Kanban/CRM</button>
+    <button class="navbtn" onclick="showTab('pendencias',this)">🔔 Pendências reais</button>
+    <button class="navbtn" onclick="showTab('reativacao',this)">👥 Reativação 500</button>
+    <button class="navbtn" onclick="showTab('servicos',this)">📄 Avaliações/serviços</button>
+    <button class="navbtn" onclick="showTab('sites',this)">🌐 Sites/domínios</button>
+    <button class="navbtn" onclick="showTab('financeiro',this)">💳 Financeiro</button>
+    <button class="navbtn" onclick="showTab('scripts',this)">💬 Scripts</button>
+    <div class="sidebox">
+      <div class="skpi"><span>Progresso</span><strong id="sideProgress">0%</strong></div>
+      <div class="skpi"><span>Checks feitos</span><strong id="sideDone">0</strong></div>
+      <div class="skpi"><span>Hoje</span><strong id="sideToday">D1</strong></div>
+      <div class="skpi"><span>Próxima decisão</span><strong>D3</strong></div>
+    </div>
+    <div class="sidebox"><b>Regra do QG</b><br>1º caixa imediato. 2º reativação. 3º serviços. 4º sites P1. 5º plantio. Parceria é bônus, não motor principal.</div>
+  </aside>
+  <main class="main">
+    <section class="tab active" id="tab-qg">
+      <div class="hero">
+        <div class="kpi"><small>Meta 7 dias</small><strong>R$30k</strong><span>alívio imediato</span></div>
+        <div class="kpi"><small>Meta 31/07</small><strong>R$350k</strong><span>recuperação do caixa</span></div>
+        <div class="kpi"><small>Entradas certas</small><strong>R$29k</strong><span>R$9k + R$20k</span></div>
+        <div class="kpi"><small>Quentes</small><strong>10</strong><span>preencher nomes</span></div>
+        <div class="kpi"><small>Base recente</small><strong>200</strong><span>90 dias</span></div>
+        <div class="kpi"><small>Base 2026</small><strong>500+</strong><span>jan-jun</span></div>
+        <div class="kpi"><small>Domínios</small><strong>36</strong><span>P1 primeiro</span></div>
+        <div class="kpi"><small>Foco hoje</small><strong>Execução</strong><span>sem projeto novo</span></div>
+      </div>
+      <div class="gridwide">
+        <div class="card"><div class="cardh"><h2>O que fazer hoje — passo a passo, sem pular</h2><small>Modo execução</small></div><div class="cardb">
+          <div class="alert">Hoje não é dia de arrumar tudo. Hoje é dia de criar clareza, cobrar o que já existe e abrir conversas que podem virar dinheiro.</div>
+          <div id="todayTasks"></div>
+        </div></div>
+        <div class="card"><div class="cardh"><h2>Checklist de fechamento do dia</h2><small>antes de encerrar</small></div><div class="cardb">
+          <div id="closeTasks"></div>
+          <div class="bluebox"><b>Ao fechar o dia:</b> conte respostas, próximos passos, orçamentos enviados, visitas marcadas, dinheiro cobrado e dinheiro recebido. Se não entrou dinheiro, o dia precisa pelo menos ter aumentado o pipeline.</div>
+        </div></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="cardh"><h2>Gargalo 1 — pipeline invisível</h2></div><div class="cardb">Resolver hoje: 10 quentes + 14 leads Tecimob + recebíveis de R$9k/R$20k em uma visão única.</div></div>
+        <div class="card"><div class="cardh"><h2>Gargalo 2 — serviços subutilizados</h2></div><div class="cardb">Avaliação, regularização, laudo, consultoria e documentação têm ciclo mais curto que venda. Abrir oferta agora.</div></div>
+        <div class="card"><div class="cardh"><h2>Gargalo 3 — base parada</h2></div><div class="cardb">Não esperar lead novo fechar. Rodar 40 contatos/dia dos 200 recentes e classificar cada resposta.</div></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-sete">
+      <div class="card"><div class="cardh"><h2>Plano dos 7 dias</h2><small>cada dia com meta de trabalho + meta de resultado</small></div><div class="cardb">
+        <div class="note">O objetivo dos 7 dias é gerar caixa e criar movimento. Se a venda não fecha agora, a meta é produzir orçamentos, visitas, propostas, cobranças, avaliações e próximos passos.</div>
+        <div class="daytabs" id="dayTabs"></div>
+        <div id="dayPlan"></div>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-decisao">
+      <div class="card"><div class="cardh"><h2>Árvore de decisão — fez caixa ou não fez?</h2><small>não ficar perdido</small></div><div class="cardb">
+        <div class="grid3">
+          <div class="decision ifok"><b>Se bateu R$30k em 7 dias</b><br>1) Separar contas críticas. 2) Reservar caixa mínimo. 3) Não inflar custo fixo. 4) Rodar 30 dias com reativação + serviços + P1. 5) Começar investimento só depois de sobrar.</div>
+          <div class="decision ifpartial"><b>Se fez parcial, mas criou pipeline</b><br>Continuar mais 7 dias no mesmo sistema. Dobra o que respondeu. Cortar o que não gerou resposta. Serviços e cobranças continuam antes de venda longa.</div>
+          <div class="decision ifbad"><b>Se não fez caixa e não gerou respostas</b><br>Mudar abordagem: sair do texto e ir para ligação. Aumentar foco em cobrança, serviços de avaliação e ofertas objetivas. Suspender sites/cursos por 72h.</div>
+        </div>
+        <h2 style="font-size:16px;color:var(--navy);margin-top:14px">Pontos de checagem</h2>
+        <div class="step"><div class="num">D3</div><div><h3>Terceiro dia</h3><ul><li>Se não tem ao menos 20 respostas: trocar script e ligar para quentes.</li><li>Se não tem nenhum orçamento de serviço: oferecer avaliação/diagnóstico para quem tem imóvel.</li><li>Se não cobrou R$9k/R$20k: cobrar antes de qualquer reativação.</li></ul></div></div>
+        <div class="step"><div class="num">D7</div><div><h3>Sétimo dia</h3><ul><li>Se bateu meta de trabalho e não bateu resultado: não jogar fora o processo; continuar +7 dias com os leads que responderam.</li><li>Se não bateu meta de trabalho: o problema foi execução, não estratégia. Repetir 7 dias com menos tarefas e mais ligação.</li><li>Se bateu resultado: separar dinheiro e iniciar plano de 30 dias.</li></ul></div></div>
+        <div class="step"><div class="num">D15</div><div><h3>Décimo quinto dia</h3><ul><li>Se serviços começaram a vender: transformar em rotina diária.</li><li>Se reativação gerou conversas, mas não dinheiro: empurrar para visita, avaliação ou proposta.</li><li>Se não gerou nada: revisar origem dos contatos e priorizar quem já tem imóvel/problema documental.</li></ul></div></div>
+        <div class="step"><div class="num">D30</div><div><h3>Trigésimo dia</h3><ul><li>Se bateu caixa: manter 50% rotina comercial, 30% serviços, 20% plantio.</li><li>Se parcial: manter caixa, adiar cursos e sites P3/P4, resolver apenas P1.</li><li>Se não bateu: plano de contenção, venda de ativo, renegociação e foco exclusivo em dinheiro de curto prazo.</li></ul></div></div>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-trinta">
+      <div class="grid2">
+        <div class="card"><div class="cardh"><h2>Plano 15 dias</h2><small>transformar conversa em oportunidade</small></div><div class="cardb"><div id="tasks15"></div></div></div>
+        <div class="card"><div class="cardh"><h2>Plano 30 dias</h2><small>recuperar caixa e ligar motores</small></div><div class="cardb"><div id="tasks30"></div></div></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-investir">
+      <div class="card"><div class="cardh"><h2>O que fazer com o dinheiro se entrar caixa</h2><small>ordem de uso, sem inventar valor</small></div><div class="cardb">
+        <div class="alert">Dinheiro novo não é autorização para abrir projeto novo. Primeiro estabiliza, depois investe.</div>
+        <div class="step"><div class="num">1</div><div><h3>Reserva de sobrevivência</h3><p>Separar o necessário para contas críticas da semana e do mês. Não mexer nesse valor para sites, cursos ou ferramentas.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Quitar/evitar juros e cancelamentos</h3><p>Priorizar seguro, obrigações fiscais/contábeis e itens que podem gerar bloqueio, multa, cancelamento ou perda operacional.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h3>Investir apenas em motor que já provou resposta</h3><p>Se avaliação gerou orçamento, fortalecer avaliação. Se reativação gerou visita, fortalecer reativação. Se site P1 gerou lead, corrigir CTA/formulário.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h3>Não ampliar custo fixo antes de previsibilidade</h3><p>Não contratar, não assinar ferramenta nova, não comprar curso/consultoria grande antes de ter fluxo semanal sustentado.</p></div></div>
+        <div class="grid3">
+          <div class="decision ifok"><b>Com caixa sobrando 30 dias</b><br>Sites P1, avaliações, despachante, remarketing leve, CRM limpo.</div>
+          <div class="decision ifpartial"><b>Com caixa apertado</b><br>Somente cobranças, serviços, reativação e correção de furos que perdem lead.</div>
+          <div class="decision ifbad"><b>Sem caixa</b><br>Suspender plantio não essencial. Vender ativo próprio se necessário, mas mantendo motor de receita ativo.</div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-horizonte">
+      <div class="grid2">
+        <div class="card"><div class="cardh"><h2>60 e 90 dias</h2><small>plantio com retorno próximo</small></div><div class="cardb"><div id="tasks90"></div></div></div>
+        <div class="card"><div class="cardh"><h2>180 e 360 dias</h2><small>até fim do ano e próximos 12 meses</small></div><div class="cardb"><div id="tasks360"></div></div></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-compromissos">
+      <div class="card"><div class="cardh"><h2>Compromissos que geram dinheiro</h2><small>falar, cobrar, lembrar, avaliar, visitar</small></div><div class="cardb">
+        <div class="note">Campos em branco para você adicionar os nomes reais. Cada linha precisa ter próxima ação e data.</div>
+        <div class="form comp"><input id="cNome" class="inp" placeholder="Pessoa/empresa"><input id="cAcao" class="inp" placeholder="Ação concreta"><select id="cTipo"><option>Avaliação</option><option>Comissão</option><option>Venda</option><option>Locação</option><option>Regularização</option><option>Consultoria</option><option>Outro</option></select><input id="cValor" class="inp" placeholder="R$"><input id="cData" type="date"><input id="cTel" class="inp" placeholder="Telefone"><input id="cObs" class="inp" placeholder="Obs."><button class="btn green" onclick="addComp()">Adicionar</button></div>
+        <table><thead><tr><th></th><th>Pessoa</th><th>Ação</th><th>Tipo</th><th>Valor</th><th>Quando</th><th>Obs.</th><th>Ações</th></tr></thead><tbody id="compRows"></tbody></table>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-kanban">
+      <div class="card"><div class="cardh"><h2>Kanban / CRM simples</h2><small>não substitui noCRM; dá visão do QG</small></div><div class="cardb">
+        <div class="form"><input id="kNome" class="inp" placeholder="Cliente/negócio"><select id="kCol"><option value="lead">Lead</option><option value="qualificado">Qualificado</option><option value="visita">Visita</option><option value="proposta">Proposta</option><option value="negociacao">Negociação</option></select><input id="kValor" class="inp" placeholder="Valor estimado"><input id="kPrazo" type="date"><select id="kTipo"><option>Venda</option><option>Avaliação</option><option>Locação</option><option>Serviço</option></select><input id="kObs" class="inp" placeholder="Próxima ação"><button class="btn" onclick="addKanban()">Adicionar</button></div>
+        <div class="board"><div class="col"><h3>Lead</h3><div id="col-lead"></div></div><div class="col"><h3>Qualificado</h3><div id="col-qualificado"></div></div><div class="col"><h3>Visita</h3><div id="col-visita"></div></div><div class="col"><h3>Proposta</h3><div id="col-proposta"></div></div><div class="col"><h3>Negociação</h3><div id="col-negociacao"></div></div></div>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-pendencias">
+      <div class="card"><div class="cardh"><h2>Pendências reais enviadas</h2><small>sem inventar dados; organize próxima ação</small></div><div class="cardb">
+        <table><thead><tr><th></th><th>Tarefa</th><th>Prazo</th><th>Categoria</th><th>Status</th><th>Próxima ação</th><th>Agenda</th></tr></thead><tbody id="pendRows"></tbody></table>
+      </div></div>
+      <div class="card"><div class="cardh"><h2>Adicionar pendência</h2></div><div class="cardb"><div class="form"><input id="pTask" class="inp" placeholder="Pendência"><input id="pPrazo" class="inp" placeholder="Prazo"><input id="pCat" class="inp" placeholder="Categoria"><select id="pStatus"><option>Urgente</option><option>Esta semana</option><option>Este mês</option><option>Depois</option></select><input id="pNext" class="inp" placeholder="Próxima ação"><span></span><button class="btn" onclick="addPend()">Adicionar</button></div></div></div>
+    </section>
+
+    <section class="tab" id="tab-reativacao">
+      <div class="card"><div class="cardh"><h2>Reativação da base — 500+ / 200 recentes</h2><small>meta de trabalho antes de meta de resultado</small></div><div class="cardb">
+        <div class="ok">Meta operacional: 40 contatos/dia dos 200 recentes por 5 dias. Depois blocos de 20 a 30/dia até completar os 500.</div>
+        <div class="grid3"><div class="step"><div class="num">1</div><div><h3>Exportar/listar</h3><p>Tecimob + noCRM + WhatsApp. Separar comprador, vendedor, locação, avaliação/serviço e sem perfil.</p></div></div><div class="step"><div class="num">2</div><div><h3>Enviar mensagem leve</h3><p>Objetivo é resposta, não venda. Classificar imediatamente.</p></div></div><div class="step"><div class="num">3</div><div><h3>Criar próximo passo</h3><p>Quem respondeu vira compromisso, kanban ou serviço. Quem não respondeu recebe segunda tentativa.</p></div></div></div>
+        <table><thead><tr><th>Dia</th><th>Meta</th><th>Realizado</th><th>Respostas</th><th>Próximos passos</th><th>Decisão</th></tr></thead><tbody id="reatRows"></tbody></table>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-servicos">
+      <div class="card"><div class="cardh"><h2>Avaliações e serviços imobiliários</h2><small>caixa mais rápido que venda</small></div><div class="cardb">
+        <div class="form comp"><input id="sNome" class="inp" placeholder="Cliente"><select id="sTipo"><option>Avaliação</option><option>PTAM</option><option>Regularização</option><option>Consultoria</option><option>Inventário</option><option>Despachante</option><option>Outro</option></select><input id="sValor" class="inp" placeholder="R$"><input id="sData" type="date"><select id="sStatus"><option>Orçar</option><option>Documentos</option><option>Fazer</option><option>Entregar</option><option>Cobrar</option><option>Recebido</option></select><input id="sTel" class="inp" placeholder="Telefone"><input id="sNext" class="inp" placeholder="Próxima ação"><button class="btn green" onclick="addServico()">Adicionar</button></div>
+        <table><thead><tr><th></th><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Data</th><th>Status</th><th>Próxima ação</th><th>Ações</th></tr></thead><tbody id="servRows"></tbody></table>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-sites">
+      <div class="card"><div class="cardh"><h2>Sites e domínios</h2><small>P1 primeiro; conversão antes de estética</small></div><div class="cardb">
+        <div class="alert">Prioridade: Avaliação / Despachante / condomínios P1. Corrigir formulário, e-mail, WhatsApp, CTA, HTTPS, sitemap e Google antes de mexer nos P4/P5.</div>
+        <table><thead><tr><th>#</th><th>Domínio</th><th>Prio</th><th>Função</th><th>Obs.</th><th>Próximo passo</th><th>OK</th></tr></thead><tbody id="siteRows"></tbody></table>
+      </div></div>
+    </section>
+
+    <section class="tab" id="tab-financeiro">
+      <div class="grid2">
+        <div class="card"><div class="cardh"><h2>Entradas previstas</h2><small>sem inventar</small></div><div class="cardb"><table><thead><tr><th>Origem</th><th>Valor</th><th>Prazo</th><th>Status</th></tr></thead><tbody><tr><td>Venda informada</td><td>R$ 9.000</td><td>Final de julho</td><td><span class="status s2">Previsto</span></td></tr><tr><td>Venda informada</td><td>R$ 20.000</td><td>Final de julho</td><td><span class="status s2">Previsto</span></td></tr></tbody></table></div></div>
+        <div class="card"><div class="cardh"><h2>Contas, dívidas e fixos</h2><small>adicione valores reais</small></div><div class="cardb"><div class="form"><input id="fConta" class="inp" placeholder="Conta/dívida"><input id="fValor" class="inp" placeholder="Valor"><input id="fVenc" type="date"><select id="fStatus"><option>Aberta</option><option>Urgente</option><option>Paga</option><option>Renegociar</option></select><span></span><span></span><button class="btn" onclick="addFinance()">Adicionar</button></div><table><thead><tr><th></th><th>Conta</th><th>Valor</th><th>Vencimento</th><th>Status</th></tr></thead><tbody id="finRows"></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-scripts">
+      <div class="grid2" id="scriptsGrid"></div>
+    </section>
+  </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const storeKey='dfos_qg_v4_daniel';
+const seed={done:{}, comps:[], services:[], kanban:[], finance:[], pendingNext:{}, sitesDone:{}, sitesNext:{}, reat:{}};
+let state=JSON.parse(localStorage.getItem(storeKey)||'null')||seed;
+function save(){localStorage.setItem(storeKey,JSON.stringify(state));updateAll()}
+function money(n){return n?String(n):''}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function showTab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));$('tab-'+id).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+setInterval(()=>{let d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})},1000);
+function calUrl(title,date){let d=date||new Date().toISOString().slice(0,10);let ds=d.replaceAll('-','');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title||'Tarefa DFOS')+'&dates='+ds+'T120000/'+ds+'T123000&details='+encodeURIComponent('Criado pelo DFOS QG')}
+function waUrl(phone,msg){let p=(phone||'').replace(/\D/g,'');return p?'https://wa.me/55'+p+'?text='+encodeURIComponent(msg||'Oi, tudo bem?'):''}
+function taskHtml(id,title,desc,badges=[],actions=[]){let done=!!state.done[id];return `<div class="task ${done?'done':''}" data-id="${id}"><div class="chk" onclick="toggleDone('${id}')">✓</div><div><div class="txt">${title}</div><div class="desc">${desc||''}</div><div class="meta">${badges.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div></div><div class="task-actions">${actions.join('')}<button class="mini" onclick="window.open(calUrl('${esc(title)}'),'_blank')">Agenda</button></div></div>`}
+function toggleDone(id){state.done[id]=!state.done[id];save();renderAll()}
+function rowDone(cb){cb.closest('tr').style.opacity=cb.checked?.55:1;updateAll()}
+const dayPlans=[
+{d:'D1',title:'Dia 1 — Clareza + cobranças + primeiros contatos',work:['Listar os 10 quentes em uma tabela única','Cobrar/confirmar as 2 entradas previstas: R$9k e R$20k','Verificar os 14 leads do Tecimob, um por um','Separar 20 oportunidades de avaliação/serviço','Reativar 40 contatos dos últimos 90 dias'],result:['2 cobranças feitas','40 contatos tocados','mínimo 5 respostas','mínimo 2 próximos passos','1 orçamento de serviço enviado'],ifbad:'Se não houver resposta até o fim do dia: amanhã usar ligação para os 10 quentes e mudar script da reativação.'},
+{d:'D2',title:'Dia 2 — Ligações e serviços',work:['Ligar para os 10 quentes, não apenas WhatsApp','Enviar proposta/orçamento para quem tiver imóvel avaliável','Reativar mais 40 contatos recentes','Classificar respostas em venda, compra, locação, avaliação, sem momento','Registrar cada próximo passo no Kanban'],result:['10 ligações ou tentativas reais','80 contatos acumulados','2 orçamentos de serviço','1 visita/reunião marcada'],ifbad:'Se não tiver orçamento de serviço: procurar somente contatos com imóvel próprio, inventário, regularização ou dúvida documental.'},
+{d:'D3',title:'Dia 3 — Checagem e mudança se necessário',work:['Revisar respostas dos dias 1 e 2','Cobrar novamente quem prometeu retorno/pagamento','Reativar mais 40 recentes','Transformar respostas em compromisso com data','Atualizar Kanban e Serviços'],result:['120 contatos acumulados','20 respostas acumuladas desejáveis','3 próximos passos reais','pelo menos 1 dinheiro em cobrança firme'],ifbad:'Se abaixo de 20 respostas: trocar mensagem para mais pessoal e ligar para os melhores. Suspender sites/cursos por 72h.'},
+{d:'D4',title:'Dia 4 — Proprietários e captação vendável',work:['Reativar mais 40 recentes','Selecionar proprietários com potencial de ajuste ou captação','Ligar para 5 proprietários ou vendedores parados','Oferecer avaliação/diagnóstico pago quando fizer sentido','Atualizar lista de serviços'],result:['160 contatos acumulados','1 proprietário movimentado','1 avaliação/diagnóstico encaminhado','1 proposta ou visita avançada'],ifbad:'Se proprietários não avançarem, trabalhar apenas base que já respondeu e serviços de ciclo curto.'},
+{d:'D5',title:'Dia 5 — Completar 200 recentes',work:['Reativar últimos 40 dos 200 recentes','Separar lista dos que responderam','Enviar segunda mensagem para os que não responderam mais promissores','Agendar retornos no Google Agenda','Fechar orçamento de serviço pendente'],result:['200 contatos recentes tocados','lista de respostas classificada','agenda da próxima semana criada','mínimo 1 serviço fechado ou quase fechado'],ifbad:'Se 200 contatos geraram pouco: auditar qualidade da base e priorizar os 500 por perfil de imóvel/serviço.'},
+{d:'D6',title:'Dia 6 — Base 500 + serviços + imóvel próprio',work:['Começar blocos dos 500 de jan-jun: 30 contatos','Preparar estratégia do imóvel próprio: preço, carro como parte, fotos, texto','Revisar sites P1 de avaliação/despachante apenas para CTA/formulário','Cobrar novamente valores pendentes','Atualizar financeiro'],result:['30 contatos da base ampla','estratégia do imóvel próprio pronta','sites P1 sem buraco básico de conversão','financeiro atualizado'],ifbad:'Se não há caixa nem perspectiva, acelerar venda do ativo próprio e renegociações, sem parar serviços.'},
+{d:'D7',title:'Dia 7 — Fechamento da semana e decisão',work:['Fechar relatório: contatos, respostas, próximos passos, propostas, serviços, recebidos','Definir se bateu R$30k, parcial ou falhou','Planejar próximos 7 dias com base no que respondeu','Separar dinheiro se entrou caixa','Criar agenda dos 15 dias'],result:['decisão clara','novo plano de 7 dias','pipeline atualizado','caixa e contas revisados'],ifbad:'Se não bateu meta de trabalho, repetir o D1-D7 com menos frentes. Se bateu trabalho mas não resultado, continuar com leads que responderam.'}
+];
+const todayTasks=[
+['t1','Abrir o QG e não abrir projeto novo','Feche abas desnecessárias. Deixe apenas WhatsApp, Tecimob/noCRM, Gmail/Agenda e este QG.',[['Agora','b-p0'],['Clareza','b-admin']]],
+['t2','Montar a lista dos 10 quentes','Só entra quem já visitou, negociou, pediu proposta, demonstrou intenção real ou tem serviço pendente.',[['Hoje','b-p0'],['Caixa 7d','b-cash']]],
+['t3','Confirmar/cobrar R$9k e R$20k','Para cada entrada: quem paga, quando paga, o que falta, qual mensagem enviar agora.',[['Hoje','b-p0'],['Recebível','b-cash']]],
+['t4','Verificar os 14 leads do Tecimob','Abrir um por um. Classificar: compra, venda, locação, avaliação/serviço, sem perfil. Não deixar sem próxima ação.',[['Hoje','b-p0'],['Pipeline','b-cash']]],
+['t5','Separar 20 possíveis serviços rápidos','Pessoas com imóvel, inventário, regularização, dúvida documental, avaliação, laudo, locação ou venda travada.',[['Hoje','b-p1'],['Serviços','b-cash']]],
+['t6','Reativar 40 contatos dos últimos 90 dias','Mensagem leve. Não vender na primeira. Objetivo: resposta e classificação.',[['Hoje','b-p1'],['Reativação','b-cash']]],
+['t7','Registrar cada resposta no lugar certo','Resposta boa vira Compromisso $, Serviço ou Kanban. Sem registro, não existe.',[['Hoje','b-p0'],['Controle','b-admin']]],
+['t8','Publicar 1 status de autoridade com CTA','Tema: avaliação, documentação, matrícula, escritura, inventário, regularização ou erro que custa dinheiro.',[['Hoje','b-p2'],['Autoridade','b-plant']]],
+];
+const closeTasks=[
+['c1','Atualizar Kanban com todos os próximos passos','Nenhuma conversa útil pode ficar só no WhatsApp.',[['Fim do dia','b-p0']]],
+['c2','Contar números do dia','Contatos enviados, respostas, orçamentos, visitas, propostas, dinheiro cobrado, dinheiro recebido.',[['Fim do dia','b-p1']]],
+['c3','Criar agenda de amanhã','Tudo que prometeu fazer amanhã deve estar no Google Agenda ou no QG.',[['Fim do dia','b-p1']]],
+['c4','Marcar status do dia: caixa / parcial / sem resultado','Isso determina se amanhã continua ou muda a ação.',[['Fim do dia','b-p0']]],
+];
+const tasks15=[
+['15a','Completar reativação dos 200 recentes','Todos devem estar classificados: comprar, vender, avaliar/serviço, locação, sem momento.',[['15 dias','b-p0'],['Caixa futuro','b-cash']]],
+['15b','Transformar respostas em agenda','Toda resposta com potencial precisa virar ligação, reunião, visita, proposta ou orçamento.',[['15 dias','b-p0']]],
+['15c','Fechar ao menos uma rotina diária de serviços','Avaliação/regularização/consultoria deve ter oferta, script, checklist e cobrança.',[['15 dias','b-p1'],['Serviços','b-cash']]],
+['15d','Preparar imóvel próprio para venda rápida','Preço, fotos, texto, regra de carro como parte e limite mínimo aceitável.',[['15 dias','b-p1']]],
+];
+const tasks30=[
+['30a','Rodar a base 500+ de janeiro a junho','Blocos de 20 a 30/dia após terminar os 200 recentes.',[['30 dias','b-p0']]],
+['30b','Criar máquina semanal de avaliações','Lista, oferta, orçamento, checklist, entrega, cobrança e pedido de indicação.',[['30 dias','b-p0'],['Caixa','b-cash']]],
+['30c','Resolver P1 de sites','Avaliação, despachante e condomínios P1 sem erro de formulário/WhatsApp/CTA.',[['30 dias','b-p1'],['Plantio','b-plant']]],
+['30d','Revisar contas fixas e dívidas com valores reais','Inserir tudo no financeiro. Sem valor real não há decisão real.',[['30 dias','b-p0']]],
+];
+const tasks90=[
+['90a','Escalar sites P1 que geraram contato','Só mexer nos que provaram resposta ou têm função de serviço/caixa.',[['60-90d','b-plant']]],
+['90b','Criar rotina de conteúdo “Resolvi isso hoje”','Avaliação, matrícula, escritura, inventário, documentação, regularização. 1 por dia útil.',[['60-90d','b-plant']]],
+['90c','Implantar revisão semanal de pipeline','Toda semana: proprietários, preço ajustado, visitas, propostas e próximos passos.',[['60-90d','b-admin']]],
+['90d','Validar produtos digitais sem travar caixa','D37/Alívio Imediato entram como plantio, só depois dos motores de caixa estarem rodando.',[['90d','b-plant']]],
+];
+const tasks360=[
+['180a','Transformar serviços em linha de receita recorrente','Avaliação, regularização, consultoria, despachante e documentação precisam ter site, script, processo e indicação.',[['180d','b-cash']]],
+['180b','Reduzir dependência de venda isolada','Venda continua forte, mas caixa não pode depender só de grandes comissões.',[['180d','b-admin']]],
+['180c','Consolidar SEO e sites por prioridade','P1 funcionando, P2 em produção, P4/P5 só se houver sobra ou estratégia clara.',[['180d','b-plant']]],
+['360a','Construir DFOS/processo como ativo vendável','Depois que funcionar para você, documentar e possivelmente transformar em produto para corretores.',[['12 meses','b-plant']]],
+['360b','Cursos e produtos com calendário de lançamento','D37, Alívio Imediato, Arrumando a Casa, Corretor 50K, IA, contratos e tráfego pago entram com ordem e meta.',[['12 meses','b-plant']]],
+];
+const pending=[
+['Declaração IRPF — entregar','Sex 27/06','Fiscal','Urgente'],['Reativar contabilidade da empresa','Sex 27/06','Empresa','Urgente'],['Verificar multas de trânsito pessoais','Sex 27/06','Veículos','Esta semana'],['Confirmar transferência do Civic vendido','Sex 27/06','Veículos','Esta semana'],['Multas Unidas — carro de locação — verificar e contestar','Sex 27/06','Veículos','Esta semana'],['Seguro do carro — pagar para não cancelar','Hoje','Veículos','Urgente'],['Proposta comercial SESC-DF — Juliana Balestra','Hoje','Comercial','Urgente'],['Parcelamento GDF — verificar cancelamento','Sex 27/06','Fiscal','Urgente'],['NFs da casa locada — classificar e lançar gastos','Sex 27/06','Locação','Esta semana'],['Contrato Santa Mônica — assinar como testemunha (D4Sign)','Hoje','Contratos','Urgente'],['Atualizar e-mail do site de avaliações','Sex 27/06','Digital','Esta semana'],['Seguro profissional Daniel Ferreira Imóveis — vencido 10/06','Hoje','Empresa','Urgente'],['Verificar notificações e-CAC — Pessoa Física','Sex 27/06','Fiscal','Urgente'],['Verificar notificações e-CAC — Pessoa Jurídica','Sex 27/06','Fiscal','Urgente'],['Verificar processo digital PJ','Sex 27/06','Jurídico','Urgente'],['Avisar grupo da igreja — diretrizes para atuação no YouTube','Sex 27/06','Igreja','Esta semana'],['Pagar diárias Vinícius — ref. Tulipas 08','Hoje','Locação','Urgente'],['Fazer contas e guardar notas da casa Tulipas 08','Sex 27/06','Locação','Esta semana'],['Verificar processos de cancelamento de multas','Sex 27/06','Veículos','Esta semana'],['Sistema de avaliações e serviços imobiliários (despachante)','Julho','Projeto','Alta'],['Organizar blocos de notas do Windows','Hoje 15h30','Pessoal','Hoje'],['Skill de gestão de dívidas','Após caixa estabilizar','Projeto','Médio prazo']
+];
+const sites=[
+['4DESENVOLVIMENTOPESSOAL.COM.BR','P4','Projeto de renda passiva/cursos','No ar? NÃO'],['ALUGUELDEIMOVEISDF.COM.BR','P2','Renda imobiliária e domínio de mercado','Formulário com erro'],['AVALIACAOIMOVEISDF.COM.BR','P1','Renda imobiliária e domínio de mercado','Formulário com erro'],['CIDADEGOIASGO.COM.BR','P4','Publicidade Google Ads/parcerias','No ar? NÃO'],['CONDOMINIOALPHAVILLEDF.COM.BR','P1','Vendas/locação: leads e imóveis','Edite no painel: NÃO'],['CONDOMINIOLEGRANDJARDINDF.COM.BR','P1','Vendas/locação: leads e imóveis','Falta ajustes finais'],['CONDOMINIOLEJARDINDF.COM.BR','P1','Vendas/locação: leads e imóveis',''],['CONDOMINIOROYALBOTANICDF.COM.BR','P5','Vendas/locação: leads e imóveis','No ar? NÃO'],['CONDOMINIOSANTAMONICADF.COM.BR','P1','Vendas/locação: leads e imóveis',''],['CONSTRUTORACASASDF.COM.BR','P3','Parceiro: capto e indico','No ar? NÃO'],['CORRESPONDENTEDF.COM.BR','P2','Parceiro: capto e indico','Falta HTTPS / Google WebMaster NÃO'],['CORRETOR1.COM.BR','P4','Renda passiva/cursos','No ar? NÃO'],['CORRETORES5K.COM.BR','P4','Renda passiva/cursos','No ar? NÃO'],['CORRETORDF.COM.BR','P1','Links para bio e WhatsApp',''],['DANIELFERREIRA.BLOG.BR','P4','Reforço de marca/blog','No ar? NÃO'],['DANIELFERREIRACORRETOR.BLOG.BR','P5','Reforço de marca/blog','No ar? NÃO'],['DANIELFERREIRACORRETOR.COM.BR','P4','Site principal corretor','Sitemap NÃO'],['DANIELFERREIRADF.COM.BR','P1','Links para bio e WhatsApp',''],['DANIELFERREIRAIMOVEIS.COM.BR','P4','Site principal imobiliária','Sitemap NÃO / Google WebMaster NÃO'],['IMOBILIARIAJARDIMBOTANICO.COM.BR','P4','Vendas/locação: leads e imóveis','No ar? NÃO'],['JARAGUAGO.COM.BR','P4','Publicidade Google Ads/parcerias','No ar? NÃO'],['JARAGUAGOIAS.COM.BR','P4','Publicidade Google Ads/parcerias','No ar? NÃO'],['JARDIMBOTANICOIMOVEISDF.COM.BR','P4','Vendas/locação: leads e imóveis','No ar? NÃO'],['LAGOASANTIAGO.COM.BR','P4','Publicidade Google Ads/parcerias','No ar? NÃO'],['SITESBRASILIA.COM.BR','P1','Renda passiva/cursos',''],['SOSSEGUROSDF.COM.BR','P2','Parceiro: capto e indico','No ar? NÃO'],['CONDOMINIODAMHABRASILIA.COM.BR','P1','Vendas/locação: leads e imóveis',''],['CONDOMINIOQUATROESTACOESDF.COM.BR','P1','Vendas/locação: leads e imóveis',''],['CONDOMINIOAMOBBDF.COM.BR','P2','Vendas/locação: leads e imóveis','No ar? NÃO'],['CONDOMINIOMAXIMOGARDENDF.COM.BR','P1','Vendas/locação: leads e imóveis',''],['KITCONTRATOSIMOBILIARIOS.COM.BR','P2','Renda passiva/cursos','No ar? NÃO'],['DESPACHANTEIMOBILIARIODF.COM.BR','P1','Renda imobiliária e domínio de mercado','Sitemap NÃO'],['CONDOMINIOVIAHORIZONTE.COM.BR','P1','Vendas/locação: leads e imóveis',''],['DESPACHANTEIMOVEISBRASILIA.COM.BR','P1','Renda imobiliária e domínio de mercado',''],['investinbrazilrealestate.com','P1','Renda imobiliária e domínio de mercado','DNS OK'],['brazilrealestateconsulting.com','P1','Renda imobiliária e domínio de mercado','DNS OK']
+];
+const scripts=[
+['Reativação leve','Oi, [nome], tudo bem? Aqui é o Daniel Ferreira. Estou revisando meus atendimentos dos últimos meses e lembrei do seu caso. Você chegou a resolver a questão do imóvel ou ainda faz sentido eu te ajudar nisso?'],
+['Avaliação/diagnóstico','[Nome], pelo que conversamos, talvez o melhor primeiro passo seja uma avaliação/diagnóstico do imóvel antes de tomar decisão. Posso te passar as opções de avaliação e o que cada uma entrega.'],
+['Cobrança','[Nome], tudo bem? Estou organizando os recebimentos desta semana e ficou pendente o valor de R$ [valor] referente a [assunto]. Consegue me confirmar a previsão de pagamento hoje?'],
+['Proprietário','[Nome], estou revisando imóveis com potencial real de venda agora. O seu imóvel ainda está disponível? Existe alguma flexibilidade para uma proposta bem estruturada?'],
+['Corretor','[Nome], estou movimentando algumas demandas esta semana. Você tem algum imóvel ou cliente travado que precise destravar com urgência? Se fizer sentido, vejo se consigo ajudar a fechar.'],
+['Serviço/documentação','[Nome], antes de avançar para venda ou compra, recomendo validar a documentação e o valor real do imóvel. Isso evita perda de dinheiro e negociação travada. Posso fazer esse diagnóstico para você.']
+];
+function renderTasks(list,el){$(el).innerHTML=list.map(x=>taskHtml(x[0],x[1],x[2],x[3]||[])).join('')}
+function renderDayTabs(){ $('dayTabs').innerHTML=dayPlans.map((d,i)=>`<button class="daybtn ${i==0?'active':''}" onclick="selectDay(${i},this)">${d.d}</button>`).join(''); selectDay(0, document.querySelector('.daybtn')) }
+function selectDay(i,btn){document.querySelectorAll('.daybtn').forEach(b=>b.classList.remove('active')); if(btn)btn.classList.add('active'); let d=dayPlans[i]; $('dayPlan').innerHTML=`<div class="card" style="box-shadow:none"><div class="cardh"><h2>${d.title}</h2><small>${d.d}</small></div><div class="cardb"><div class="grid2"><div><h3 style="color:var(--navy)">Meta de trabalho</h3>${d.work.map((w,j)=>taskHtml('day'+i+'w'+j,w,'Executar e registrar resultado no fim do dia.',[[d.d,'b-p1'],['Trabalho','b-admin']])).join('')}</div><div><h3 style="color:var(--navy)">Meta de resultado</h3>${d.result.map((w,j)=>taskHtml('day'+i+'r'+j,w,'Resultado esperado. Se não acontecer, usar a regra de decisão.',[[d.d,'b-cash'],['Resultado','b-p0']])).join('')}<div class="decision ifpartial"><b>Se não der:</b> ${d.ifbad}</div></div></div></div></div>`}
+function renderPend(){let rows=[...pending,...(state.extraPending||[])];$('pendRows').innerHTML=rows.map((p,i)=>`<tr><td><input type="checkbox" onchange="rowDone(this)"></td><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td><span class="status ${p[3]=='Urgente'||p[3]=='Hoje'?'s0':'s1'}">${esc(p[3])}</span></td><td><input class="cell" value="${esc(state.pendingNext[i]||'')}" onchange="state.pendingNext[${i}]=this.value;save()" placeholder="próxima ação"></td><td><button class="mini" onclick="window.open(calUrl('${esc(p[0])}'),'_blank')">Agenda</button></td></tr>`).join('')}
+function addPend(){state.extraPending=state.extraPending||[];state.extraPending.push([pTask.value,pPrazo.value,pCat.value,pStatus.value,pNext.value]);[pTask,pPrazo,pCat,pNext].forEach(x=>x.value='');save();renderPend()}
+function renderSites(){let order={'P1':1,'P2':2,'P3':3,'P4':4,'P5':5};let arr=sites.map((s,i)=>[...s,i]).sort((a,b)=>(order[a[1]]||9)-(order[b[1]]||9));$('siteRows').innerHTML=arr.map((s,idx)=>`<tr><td>${idx+1}</td><td><b>${s[0]}</b></td><td><span class="status ${s[1]=='P1'?'s0':s[1]=='P2'?'s1':'s4'}">${s[1]}</span></td><td>${s[2]}</td><td>${s[3]}</td><td><input class="cell" value="${esc(state.sitesNext[s[4]]||'')}" onchange="state.sitesNext[${s[4]}]=this.value;save()" placeholder="Próximo passo"></td><td><input type="checkbox" ${state.sitesDone[s[4]]?'checked':''} onchange="state.sitesDone[${s[4]}]=this.checked;save()"></td></tr>`).join('')}
+function renderReat(){let rows=['Dia 1','Dia 2','Dia 3','Dia 4','Dia 5','Base 500 - bloco 1','Base 500 - bloco 2','Base 500 - bloco 3'];$('reatRows').innerHTML=rows.map((r,i)=>{let val=state.reat[i]||{};return `<tr><td><b>${r}</b></td><td>${i<5?'40 contatos recentes':'20 a 30 contatos da base ampla'}</td><td><input class="cell" value="${esc(val.real||'')}" onchange="state.reat[${i}]=state.reat[${i}]||{};state.reat[${i}].real=this.value;save()" placeholder="nº"></td><td><input class="cell" value="${esc(val.resp||'')}" onchange="state.reat[${i}]=state.reat[${i}]||{};state.reat[${i}].resp=this.value;save()" placeholder="nº"></td><td><input class="cell" value="${esc(val.next||'')}" onchange="state.reat[${i}]=state.reat[${i}]||{};state.reat[${i}].next=this.value;save()" placeholder="o que gerou"></td><td>${i==2?'Se baixo, trocar script/ligar':'Registrar e continuar'}</td></tr>`}).join('')}
+function addComp(){let o={nome:cNome.value,acao:cAcao.value,tipo:cTipo.value,valor:cValor.value,data:cData.value,tel:cTel.value,obs:cObs.value};if(!o.nome&&!o.acao)return;state.comps.push(o);[cNome,cAcao,cValor,cData,cTel,cObs].forEach(x=>x.value='');save();renderComps()}
+function renderComps(){$('compRows').innerHTML=state.comps.map((o,i)=>`<tr><td><input type="checkbox" onchange="rowDone(this)"></td><td><b>${esc(o.nome)}</b></td><td>${esc(o.acao)}</td><td><span class="status s3">${esc(o.tipo)}</span></td><td>${esc(o.valor)}</td><td>${esc(o.data)}</td><td>${esc(o.obs)}</td><td><button class="mini green" onclick="window.open('${waUrl(o.tel,o.acao)}','_blank')">WhatsApp</button> <button class="mini" onclick="window.open(calUrl('${esc(o.acao+' '+o.nome)}','${o.data}'),'_blank')">Agenda</button></td></tr>`).join('')}
+function addServico(){let o={nome:sNome.value,tipo:sTipo.value,valor:sValor.value,data:sData.value,status:sStatus.value,tel:sTel.value,next:sNext.value};if(!o.nome&&!o.tipo)return;state.services.push(o);[sNome,sValor,sData,sTel,sNext].forEach(x=>x.value='');save();renderServ()}
+function renderServ(){$('servRows').innerHTML=state.services.map((o,i)=>`<tr><td><input type="checkbox" onchange="rowDone(this)"></td><td><b>${esc(o.nome)}</b></td><td>${esc(o.tipo)}</td><td>${esc(o.valor)}</td><td>${esc(o.data)}</td><td><span class="status s2">${esc(o.status)}</span></td><td>${esc(o.next)}</td><td><button class="mini green" onclick="window.open('${waUrl(o.tel,o.next)}','_blank')">WhatsApp</button> <button class="mini" onclick="window.open(calUrl('${esc(o.tipo+' '+o.nome)}','${o.data}'),'_blank')">Agenda</button></td></tr>`).join('')}
+function addKanban(){let o={nome:kNome.value,col:kCol.value,valor:kValor.value,prazo:kPrazo.value,tipo:kTipo.value,obs:kObs.value};if(!o.nome)return;state.kanban.push(o);[kNome,kValor,kPrazo,kObs].forEach(x=>x.value='');save();renderKanban()}
+function renderKanban(){['lead','qualificado','visita','proposta','negociacao'].forEach(c=>$('col-'+c).innerHTML='');state.kanban.forEach((o,i)=>{let div=document.createElement('div');div.className='ticket';div.innerHTML=`<b>${esc(o.nome)}</b><small>${esc(o.tipo)} · ${esc(o.valor)} · ${esc(o.prazo)}</small><small>${esc(o.obs)}</small>`;$('col-'+o.col).appendChild(div)})}
+function addFinance(){let o={conta:fConta.value,valor:fValor.value,venc:fVenc.value,status:fStatus.value};if(!o.conta)return;state.finance.push(o);[fConta,fValor,fVenc].forEach(x=>x.value='');save();renderFinance()}
+function renderFinance(){$('finRows').innerHTML=state.finance.map((o,i)=>`<tr><td><input type="checkbox" onchange="rowDone(this)"></td><td><b>${esc(o.conta)}</b></td><td>${esc(o.valor)}</td><td>${esc(o.venc)}</td><td><span class="status s1">${esc(o.status)}</span></td></tr>`).join('')}
+function renderScripts(){$('scriptsGrid').innerHTML=scripts.map(s=>`<div class="script"><h3>${s[0]} <button class="mini blue" onclick="copyTxt(\`${s[1].replace(/`/g,'')}\`)">Copiar</button></h3><p>${s[1]}</p></div>`).join('')}
+function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t); alert('Copiado')}
+function updateAll(){let checks=document.querySelectorAll('input[type=checkbox]');let checked=[...checks].filter(c=>c.checked||c.closest('.done')).length;let total=checks.length+Object.keys(state.done).length;let done=Object.values(state.done).filter(Boolean).length+document.querySelectorAll('input[type=checkbox]:checked').length;let denom=Math.max(1, Object.keys(state.done).length + document.querySelectorAll('input[type=checkbox]').length);let pct=Math.min(100,Math.round(done/denom*100));$('globalProgress').style.width=pct+'%';$('sideProgress').textContent=pct+'%';$('sideDone').textContent=done}
+function renderAll(){renderTasks(todayTasks,'todayTasks');renderTasks(closeTasks,'closeTasks');renderTasks(tasks15,'tasks15');renderTasks(tasks30,'tasks30');renderTasks(tasks90,'tasks90');renderTasks(tasks360,'tasks360');renderDayTabs();renderPend();renderSites();renderReat();renderComps();renderServ();renderKanban();renderFinance();renderScripts();updateAll()}
+renderAll();
+</script>
+</body></html>
